@@ -1,28 +1,18 @@
-# File & Folder Zipper
+# PixelArtCanvas
 
-A simple React application that allows users to select files and folders, compress them into a ZIP archive, and download it. Built with React, Vite, JSZip, and FileSaver.js.
+A simple, interactive pixel art canvas built with React. Users can draw colored pixels, adjust grid dimensions, change cell size, and manage custom colors with alpha transparency.
 
 ---
 
 ## Features
 
-- Select multiple files.
-- Select entire folders (preserves folder structure).
-- Preview selected files and folders.
-- Remove files or folders before zipping.
-- Compress files and folders into a single ZIP.
-- Shows zipping progress percentage.
-- Download the ZIP file.
-
----
-
-## Tech Stack
-
-- React
-- Vite
-- JSZip
-- FileSaver.js
-- Tailwind CSS (for styling)
+- **Custom Grid:** Set the number of rows and columns.
+- **Adjustable Cell Size:** Control pixel size dynamically.
+- **Draw with Colors:** Pick default colors (black/white) or custom colors with alpha transparency.
+- **Persistent Custom Colors:** Custom colors are saved to `localStorage` and available after page reload.
+- **Grid Toggle:** Show or hide the grid lines.
+- **Canvas Export:** Download your artwork as a PNG.
+- **Live Coordinates Overlay:** Displays the current mouse position in grid coordinates.
 
 ---
 
@@ -31,8 +21,8 @@ A simple React application that allows users to select files and folders, compre
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/GiftwareShop/easy-zipper
-cd easy-zipper
+git clone https://github.com/GiftwareShop/pixel-art
+cd pixel-art
 ```
 
 2. Install Dependencies
@@ -46,3 +36,11 @@ npm run dev
 ```
 
 Open your browser and navigate to the URL shown in the terminal (http://localhost:5173).
+
+## Support & Community
+
+If you enjoy using this project, here are a few ways you can support and stay connected:
+
+- **Watch the Demo on YouTube:** [PixelArtCanvas Demo](https://www.youtube.com/shorts/Bgo4NQ35B30) 
+- **Follow me on X:** [@xGiftware](https://x.com/xGiftware)   
+- **Support the Project:** [Donate](https://buy.stripe.com/00waEW8uV3ZOe2nfiGb7y01)

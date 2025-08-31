@@ -131,7 +131,9 @@ const applySettings = () => {
     <div className="flex h-screen">
       {/* Sidebar */}
       <div className="w-56 bg-gray-800 text-white p-4 flex flex-col gap-4">
-        <h2 className="text-xl font-bold">Tools</h2>
+        <h2 className="text-xl font-mono">Pixel Art</h2>
+        <hr />
+        <h3 className="font-bold">Tools</h3>
 
         <label className="flex flex-col text-sm">
           Rows:
