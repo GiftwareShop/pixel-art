@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
+import Coords from "./Coords"
 import ColorPicker from "./ColorPicker"
 
 export default function PixelArtCanvas() {
@@ -89,15 +90,29 @@ const handleDraw = (e) => {
     handleDraw(e);
   };
 
-  const applySettings = () => {
-    const r = Math.max(1, parseInt(tempRows));
-    const c = Math.max(1, parseInt(tempCols));
-    const size = Math.max(1, parseInt(tempCellSize));
-    setRows(r);
-    setCols(c);
-    setCellSize(size);
-    gridRef.current = Array.from({ length: r }, () => Array(c).fill(false));
-  };
+const applySettings = () => {
+  const newRows = Math.max(1, parseInt(tempRows));
+  const newCols = Math.max(1, parseInt(tempCols));
+  const newSize = Math.max(1, parseInt(tempCellSize));
+
+  // Create a new grid preserving old colors where possible
+  const newGrid = Array.from({ length: newRows }, (_, r) =>
+    Array.from({ length: newCols }, (_, c) => {
+      if (r < rows && c < cols) {
+        return gridRef.current[r][c]; // keep old color
+      }
+      return false; // new cells are empty
+    })
+  );
+
+  setRows(newRows);
+  setCols(newCols);
+  setCellSize(newSize);
+  gridRef.current = newGrid;
+
+  drawGrid();
+};
+
 
   const clearCanvas = () => {
     gridRef.current = Array.from({ length: rows }, () => Array(cols).fill(false));
@@ -197,9 +212,7 @@ const handleDraw = (e) => {
         />
 
         {/* Coordinates overlay */}
-        <div className="absolute bottom-2 left-2 bg-gray-800 text-white px-3 py-1 rounded shadow-md text-sm select-none">
-          ({targetCol}, {targetRow})
-        </div>
+        <Coords col={targetCol} row={targetRow} />
       </div>
     </div>
   );
