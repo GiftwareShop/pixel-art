@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import './App.css'
-import Zipper from './components/Zipper'
+import PixelArtApp from './components/PixelArtApp'
 
 
 function App() {
   return (
     <>
-    <Zipper />
+    <PixelArtApp />
     </>
   )
 }
