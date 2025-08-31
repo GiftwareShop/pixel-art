@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 
+import ColorPicker from "./ColorPicker"
+
 export default function PixelArtCanvas() {
   const [rows, setRows] = useState(32);
   const [cols, setCols] = useState(32);
@@ -13,6 +15,9 @@ export default function PixelArtCanvas() {
   const [targetCol, setTargetCol] = useState(null);
   const [targetRow, setTargetRow] = useState(null);
 
+  const [currentColor, setCurrentColor] = useState("black");
+
+
   const canvasRef = useRef(null);
   const gridRef = useRef(
     Array.from({ length: rows }, () => Array(cols).fill(false))
@@ -20,25 +25,30 @@ export default function PixelArtCanvas() {
 
   const mouseDownRef = useRef(false); // use ref instead of state
 
-  const drawGrid = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    canvas.width = cols * cellSize;
-    canvas.height = rows * cellSize;
+const drawGrid = () => {
+  const canvas = canvasRef.current;
+  const ctx = canvas.getContext("2d");
+  canvas.width = cols * cellSize;
+  canvas.height = rows * cellSize;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        ctx.fillStyle = gridRef.current[r][c] ? "black" : "white";
-        ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
-        if (showGrid) {
-          ctx.strokeStyle = "#ccc";
-          ctx.strokeRect(c * cellSize, r * cellSize, cellSize, cellSize);
-        }
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      // Fill with the stored color, default to white
+      const cellColor = gridRef.current[r][c] || "white";
+      ctx.fillStyle = cellColor;
+      ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
+
+      // Draw grid lines if enabled
+      if (showGrid) {
+        ctx.strokeStyle = "#ccc";
+        ctx.strokeRect(c * cellSize, r * cellSize, cellSize, cellSize);
       }
     }
-  };
+  }
+};
+
 
   useEffect(() => {
     drawGrid();
@@ -53,14 +63,15 @@ export default function PixelArtCanvas() {
     return { row, col };
   };
 
-  const handleDraw = (e) => {
-    if (!mouseDownRef.current) return;
-    const { row, col } = getCellFromMouse(e);
-    if (row >= 0 && row < rows && col >= 0 && col < cols) {
-      gridRef.current[row][col] = true;
-      drawGrid();
-    }
-  };
+const handleDraw = (e) => {
+  if (!mouseDownRef.current) return;
+  const { row, col } = getCellFromMouse(e);
+  if (row >= 0 && row < rows && col >= 0 && col < cols) {
+    // Store the selected color instead of `true`
+    gridRef.current[row][col] = currentColor;
+    drawGrid();
+  }
+};
 
   const canvasMouseDown = (e) => {
     mouseDownRef.current = true;
@@ -170,6 +181,8 @@ export default function PixelArtCanvas() {
         >
           Download PNG
         </button>
+
+        <ColorPicker currentColor={currentColor} setCurrentColor={setCurrentColor} />
       </div>
 
       {/* Canvas */}
